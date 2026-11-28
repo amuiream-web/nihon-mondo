@@ -476,6 +476,27 @@ html.fs-on .exitq{left:92px}   /* 전체 화면: 브라우저의 닫기(✕) 버
 /* 터치할 때 뜨는 파란 네모 없애기: 탭 강조색을 끄고, 초점 테두리는 키보드로 움직일 때만 보이게 */
 *{-webkit-tap-highlight-color:transparent}
 html:not(.kbd) :focus,html:not(.kbd) :focus-visible{outline:none!important}
+/* 아이패드 10세대: 브라우저 막대 등으로 세로 약 2.5cm(약 130px)를 못 쓴다고 보고 맞춤
+   가로 1180×690, 세로 820×1050 안에 문제·이미지·입력칸·정답·다음 버튼이 들어오게 */
+@media (min-width:600px){
+  .hintrow{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;margin:-10px 0 16px}   /* 힌트는 버튼 옆에 */
+  .hintbox{padding:9px 14px}
+}
+@media (min-width:768px) and (orientation:portrait){
+  main{padding-top:68px}
+  .mast{margin-top:-68px;padding-top:68px;padding-bottom:40px}
+  .qimg,.ytframe{max-height:clamp(240px,calc(100dvh - 720px),480px)}
+  .exp{margin-top:16px;padding:16px 20px}
+  #quiz h2{margin-bottom:18px}
+}
+@media (min-width:1024px) and (orientation:landscape){
+  main{padding-top:64px}
+  .mast{margin-top:-64px;padding-top:52px;padding-bottom:30px}
+  .mast h1{font-size:clamp(72px,12vh,120px)}
+  .cat{min-height:clamp(120px,19vh,164px)}
+  .qimg,.ytframe{max-height:clamp(220px,calc(100dvh - 400px),520px)}
+  .exp{padding:16px 20px}
+}
 </style>
 </head>
 <body>
