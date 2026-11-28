@@ -473,6 +473,9 @@ html:root.force-light{--chk:#1d8a4e!important}html:root.force-dark{--chk:#5fd394
 .ytlink{display:inline-block;margin-top:8px;font-size:13px;color:var(--sub)}
 @media (min-width:1024px) and (orientation:landscape){#quiz>.ytbox{grid-column:1;grid-row:5}}
 html.fs-on .exitq{left:92px}   /* 전체 화면: 브라우저의 닫기(✕) 버튼과 겹치지 않게 오른쪽으로 */
+/* 터치할 때 뜨는 파란 네모 없애기: 탭 강조색을 끄고, 초점 테두리는 키보드로 움직일 때만 보이게 */
+*{-webkit-tap-highlight-color:transparent}
+html:not(.kbd) :focus,html:not(.kbd) :focus-visible{outline:none!important}
 </style>
 </head>
 <body>
@@ -2327,6 +2330,9 @@ renderCats();
   else if (visible("room")) openRoom(roomId);
 })();
 }
+/* 키보드(Tab·방향키)로 움직일 때만 초점 테두리를 보여 줌 */
+document.addEventListener("keydown", e => { if (["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) document.documentElement.classList.add("kbd"); });
+document.addEventListener("pointerdown", () => document.documentElement.classList.remove("kbd"));
 </script>
 </body>
 </html>
