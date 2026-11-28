@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="force-dark is-dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -472,7 +472,6 @@ html:root.force-light{--chk:#1d8a4e!important}html:root.force-dark{--chk:#5fd394
 .ytbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.ytbtns .sm{min-width:96px;min-height:44px}
 .ytlink{display:inline-block;margin-top:8px;font-size:13px;color:var(--sub)}
 @media (min-width:1024px) and (orientation:landscape){#quiz>.ytbox{grid-column:1;grid-row:5}}
-html.fs-on .exitq{left:92px}   /* 전체 화면: 브라우저의 닫기(✕) 버튼과 겹치지 않게 오른쪽으로 */
 /* 터치할 때 뜨는 파란 네모 없애기: 탭 강조색을 끄고, 초점 테두리는 키보드로 움직일 때만 보이게 */
 *{-webkit-tap-highlight-color:transparent}
 html:not(.kbd) :focus,html:not(.kbd) :focus-visible{outline:none!important}
@@ -516,14 +515,12 @@ html:not(.kbd) :focus,html:not(.kbd) :focus-visible{outline:none!important}
 <body>
 <span id="saveSt" class="hide"></span>
 
-<button class="fsbtn" id="fsBtn" aria-pressed="false" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-6M15 4h5v5M10 10L4 4M4 9V4h5M14 14l6 6M20 15v5h-5M10 14l-6 6M9 20H4v-5"/></svg></button>
 <p class="toast hide" id="toast" role="status"></p>
-<p class="fsmsg hide" id="fsMsg">이 화면에서는 전체 화면을 쓸 수 없습니다.</p>
 
 <main>
   <!-- 분야 선택 -->
   <section id="cats">
-    <header class="mast"><button class="themebtn" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="다크 모드"><span class="knob" aria-hidden="true"></span><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5 7.6 7.6 0 1 0 19.5 14.6z"/></svg><span class="vh" id="themeLabel">다크 모드</span></button><div class="ttl"><h1 id="siteTitle" lang="ja" aria-label="日本問答"><span style="--i:0">日</span><span style="--i:1">本</span><span style="--i:2">問</span><span style="--i:3">答</span></h1><p class="tag" id="siteSub">〜일본을 얼마나 아는가〜</p></div></header>
+    <header class="mast"><div class="ttl"><h1 id="siteTitle" lang="ja" aria-label="日本問答"><span style="--i:0">日</span><span style="--i:1">本</span><span style="--i:2">問</span><span style="--i:3">答</span></h1><p class="tag" id="siteSub">〜일본을 얼마나 아는가〜</p></div></header>
     <div class="grid" id="catList"></div>
   </section>
 
@@ -1381,7 +1378,7 @@ function renderCats() {
 const inLang = id => { const p = findPath(id); return !!p && p[0].id === "char"; };   // 언어 분야 안에서는 문제 수를 표시하지 않음
 const EMB = { geo: "地理", char: "言語", c1: "人物", c2: "アニメ", c3: "歌謡", c4: "歴史", c5: "混合", c6: "伝統", c7: "料理", c8: "生活", kana: "仮名", kanji: "漢字", mix: "表現", hira: "平仮名", kata: "片仮名", kanamix: "混合", kmean: "意味", kon: "音読", kkun: "訓読", kall: "混合", xmean: "意味", xread: "発音", xall: "混合", pf: "架空", pr: "実在", pall: "混合" };
 const catBtn = c => { const n = total(c), off = false;   // 문제가 없어도 누를 수 있게 (준비 중 표시 없음)
-  const tag = c.gen === "kana" ? `<span>${(c.table || []).length}개 조합 · ${Math.min(KANA_QUICK, (c.table || []).length)}문제</span>` : (c.direct && c.nolv && n) ? `<span>${Math.min(KANA_QUICK, n)}문제</span>` : "";
+  const tag = c.gen === "kana" ? `<span>${Math.min(KANA_QUICK, (c.table || []).length)}문제</span>` : (c.direct && c.nolv && n) ? `<span>${Math.min(KANA_QUICK, n)}문제</span>` : "";
   return `<button class="cat" data-id="${esc(c.id)}"${off ? " disabled" : ""}>${EMB[c.id] ? `<i class="em" aria-hidden="true">${EMB[c.id]}</i>` : ""}<b>${esc(c.name)}</b>${tag}</button>`;
   return `<button class="cat" data-id="${esc(c.id)}"${off ? " disabled" : ""}><b>${esc(c.name)}</b><span>${n ? n + "문제" : "준비 중"}</span></button>`; };
 let subId = null;
@@ -1532,6 +1529,9 @@ function openSetup() {
   else if (c.gen) setGroups = new Set((c.table || []).map(x => x.g));
   else setLvK = LV.find(([k]) => (c.levels[k] || []).length)?.[0] || "easy";
   excluded = new Set(); nTouched = false;
+  setMode = "choice"; setTimerS = 0;   // 들어올 때마다 기본값: 사지선다, 스톱워치 끔
+  [...$("setMode").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.m === setMode));
+  [...$("setTimer").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.t === "0"));
   $("setName").value = ""; $("setMsg").textContent = ""; $("exWrap").open = false; $("tblQ").value = ""; $("tblWrap").open = false;
   renderSetup(true); show("setup");
 }
@@ -1564,7 +1564,7 @@ function renderSetup(full) {
   $("setMax").textContent = `출제 가능 ${avail}문제`;
   $("exCount").textContent = excluded.size ? `${excluded.size}문제 제외됨` : "";
   if (full) $("exList").innerHTML = qs.length ? qs.map((q, i) => `
-    <div class="ex${excluded.has(i) ? " off" : ""}"><input type="checkbox" data-i="${i}" aria-label="제외"${excluded.has(i) ? " checked" : ""}><div class="exq">${q.disp ? `<span>${i + 1}. ${esc(q.disp)}</span><div class="exd hide">${q.img || q.rimg ? `<figure class="exim" data-img="${esc(q.img || q.rimg)}"><img alt="${esc(q.disp)}"><figcaption>이미지 자리 · img/${esc(q.img || q.rimg)}</figcaption></figure>` : ""}${q.img ? "" : `<span>${esc(q.q)}</span><br>`}${q.hint ? `<span>힌트: ${esc(q.hint)}</span>` : ""}</div>`   /* 인물·애니: 목록엔 정답, 누르면 이미지·힌트 */
+    <div class="ex${excluded.has(i) ? " off" : ""}"><input type="checkbox" data-i="${i}" aria-label="제외"${excluded.has(i) ? " checked" : ""}><div class="exq">${q.disp ? `<span>${i + 1}. ${esc(q.disp)}</span><div class="exd hide">${q.img || q.rimg ? `<figure class="exim" data-img="${esc(q.img || q.rimg)}"><img alt="${esc(q.disp)}"><figcaption>이미지 자리 · img/${esc(q.img || q.rimg)}</figcaption></figure>` : ""}${q.img ? "" : `<span>${esc(q.q)}</span><br>`}${q.hint ? `<span>힌트: ${esc(q.hint)}</span>` : ""}${q.alt && q.alt.length ? `<br><span>다른 정답: ${q.alt.map(esc).join(", ")}</span>` : ""}</div>`   /* 인물·애니: 목록엔 정답, 누르면 이미지·힌트·다른 정답 */
       : `<span>${i + 1}. ${q.img ? `${esc(q.q)} <small class="sub">(이미지 ${esc(q.img)})</small>` : esc(q.q)}</span><div class="exd hide">${q.hint ? `<span>힌트: ${esc(q.hint)}</span><br>` : ""}<b>정답: ${esc(q.a)}</b>${q.e ? "<br>" + esc(q.e) : ""}</div>`}</div></div>`).join("")
     : `<p class="sub" style="padding:12px">이 난이도에는 문제가 없습니다.</p>`;
   $("makeQA").disabled = avail < 1;
@@ -1824,18 +1824,9 @@ function applyQFont(on) {   // on: 언어 문제(일본어 글자를 크게 보�
   $("fontName").textContent = QFONTS[qfont][1];
 }
 $("fontBtn").addEventListener("click", () => { qfont = (qfont + 1) % QFONTS.length; applyQFont(); });
-/* 다크 모드 전환: 처음엔 보는 화면(앱·기기)의 설정을 따르고, 누르면 이 사이트만 밝게/어둡게 고정해 이 기기에 기억.
-   앱이 바꾸는 data-theme과 겹치지 않게 별도 class(force-dark/force-light)로 고정한다 */
+/* 화면은 늘 다크 모드 (앱이 바꾸는 data-theme과 겹치지 않게 force-dark class로 고정) */
 const R = document.documentElement;
-function forced() { return R.classList.contains("force-dark") ? "dark" : R.classList.contains("force-light") ? "light" : ""; }
-function isDark() { const f = forced(); if (f) return f === "dark"; const t = R.dataset.theme; return t ? t === "dark" : !!window.matchMedia?.("(prefers-color-scheme: dark)")?.matches; }
-function setForced(t) { R.classList.remove("force-dark", "force-light"); if (t) R.classList.add("force-" + t); syncThemeBtn(); }
-function syncThemeBtn() { const d = isDark(); R.classList.toggle("is-dark", d); $("themeBtn").setAttribute("aria-checked", d ? "true" : "false"); }
-try { const t = localStorage.getItem("jq-theme"); if (t === "dark" || t === "light") R.classList.add("force-" + t); } catch (e) {}
-syncThemeBtn();
-try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeBtn); } catch (e) {}
-new MutationObserver(syncThemeBtn).observe(R, { attributes: true, attributeFilter: ["data-theme"] });
-$("themeBtn").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; setForced(t); try { localStorage.setItem("jq-theme", t); } catch (e) {} });
+R.classList.add("force-dark", "is-dark"); R.classList.remove("force-light");
 /* 이미지: img/키.webp → .jpg → .png 순으로 찾고, 없으면 '이미지 자리'를 보여 줌 */
 const IMG_EXT = [".webp", ".jpg", ".png"];
 /* 노래: 유튜브 플레이어 + 1초·3초·5초 듣기 버튼
@@ -2316,26 +2307,6 @@ function rerender() {
   else if (visible("quiz")) renderPeek();
 }
 
-
-/* ---------- 전체 화면 ---------- */
-{
-  const el = document.documentElement;
-  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-  const ICON_EXPAND = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-6M15 4h5v5M10 10L4 4M4 9V4h5M14 14l6 6M20 15v5h-5M10 14l-6 6M9 20H4v-5"/></svg>', ICON_SHRINK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-6 6M14 5v5h5M4 4l6 6M5 10h5V5M20 20l-6-6M19 14h-5v5M4 20l6-6M10 19v-5H5"/></svg>';
-  const sync = () => { const f = isFs(), b = $("fsBtn"), label = f ? "전체 화면 취소" : "전체 화면";
-    document.documentElement.classList.toggle("fs-on", f); b.innerHTML = f ? ICON_SHRINK : ICON_EXPAND; b.setAttribute("aria-label", label); b.title = label; b.setAttribute("aria-pressed", f); };
-  const fail = () => { $("fsMsg").classList.remove("hide"); setTimeout(() => $("fsMsg").classList.add("hide"), 3000); };
-  $("fsBtn").addEventListener("click", async () => {
-    try {
-      if (isFs()) await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
-      else if (el.requestFullscreen) await el.requestFullscreen();
-      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-      else fail();
-    } catch (e) { fail(); }
-  });
-  document.addEventListener("fullscreenchange", sync);
-  document.addEventListener("webkitfullscreenchange", sync);
-}
 
 /* ---------- 시작 ---------- */
 let unContent = null;
